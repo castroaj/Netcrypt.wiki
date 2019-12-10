@@ -1,9 +1,12 @@
 Welcome to the Netcrypt wiki!
 
-Netcrypt is currently under development in its early stages. It is currently planned to be a command line tool for secure network transmission of data. It will use DH key exchange over a socket connection to pass symmetric encryption keys. It will then send encrypted data over the connection and decrypt on the client side. 
+Netcrypt is currently under development in its early stages. It is currently planned to be a command line tool for secure network transmission of data. It will use RSA for key exchange over a socket connection to pass AES symmetric encryption keys. It will then send encrypted data over the connection and decrypt on the client side. 
 
-The tool will also be able to function as a symmetric encryption machine, as well a secure key exchange.
+12/2/19 - NetCrypt has local symmetric encryption and decryption functioning. Plan is to setup socket connection within the next few commits.
 
-12/2/2019 - NetCrypt has local symmetric encryption and decryption functioning. Plan is to setup socket connection within the next few commits.
+12/4/19 - Socket connection is setup and working. Planning to implement RSA for key exchange and SHA-256 for authentication.
 
+12/9/19 - RSA implemented for symmetric key exchange. SHA-256 implemented for authentication. Digest is calculated and attached at the end of file, then encrypted. This provides valid digital signature. Encrypted file is being transmitted across socket.
+
+12/10/19 - Digest is locally computed on server side after decrypting file. Everything seems to be working for small files. Planning on streamlining the output and adding error checking for misuse. 
 
